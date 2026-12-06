@@ -14,6 +14,10 @@ def checkPrefix(barcode, prefix):
             curr = prefix[index]
 
             if instruction == "?" or curr == "?":
+                if instruction != "?":
+                    prefix[index] = instruction
+                elif curr != "?":
+                    prefix[index] = curr
                 continue
 
             if instruction != curr:
@@ -25,31 +29,32 @@ def checkPrefix(barcode, prefix):
     return True
 
 
-def solveBarcode(barcode):
+def solveBarcode(j, barcode):
     count = Counter(barcode)
     count.pop("?", None)
 
     if len(count) <= 1:
+        # print("single", j)
         return 1
 
     if len(count) == len(barcode):
+        # print("match", j, barcode)
         return len(count)
 
-    prefixes = [barcode[0:n] for n in range(len(count), len(barcode))]
-    print(prefixes)
-    for prefix in prefixes:
-        if checkPrefix(barcode, prefix):
-            return len(prefix)
+    for n in range(len(count), len(barcode)):
+        if checkPrefix(barcode, list(barcode[0:n])):
+            # print("prefix", j, barcode, barcode[0:n])
+            return n
 
-    print("barcode", barcode)
+    # print("barcode", j, barcode)
     return len(barcode)
 
 
 def part1(L):
     total = 0
 
-    for barcode in L:
-        total += solveBarcode(barcode)
+    for j, barcode in enumerate(L):
+        total += solveBarcode(j, barcode)
 
     return total
 
