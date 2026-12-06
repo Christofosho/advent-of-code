@@ -60,7 +60,8 @@ def part1(L):
 
 
 def part2(L):
-    pass
+    print(L)
+    return solveBarcode(0, "".join(L))
 
 
 test_input = list(
@@ -88,11 +89,28 @@ print(r)
 assert r == 35
 print("Test 1 passed")
 
-# print("Test 2")
-# r = part2()
-# print(r)
-# assert r == 123
-# print("Test 2 passed")
+test_input = list(
+    """rro??
+?g
+?g???
+??r?????
+??g?
+??
+yy?v?o
+???v
+b?g??
+?y??v?or
+????r?o
+??
+?????
+?r??v?r""".split("\n"),
+)
+
+print("Test 2")
+r = part2(test_input)
+print(r)
+assert r == 16
+print("Test 2 passed")
 
 path = os.path.join(os.path.dirname(__file__), "../input/4")
 with open(path, "r") as f:
@@ -102,7 +120,7 @@ with open(path, "r") as f:
     print("Part 1")
     r = part1(L)
     print(r)
-    assert r == 7074  # 7892
+    assert r == 8122
     print("Part 1 passed")
 
     print("Part 2")
